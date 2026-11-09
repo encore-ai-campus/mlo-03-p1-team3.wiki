@@ -1,8 +1,131 @@
 # ERD
 
-![포도뱅크 ERD](https://github.com/encore-ai-campus/mlo-03-p1-team3/raw/main/docs/images/erd.svg)
+```mermaid
+erDiagram
+    accounts {
+        bigint id PK
+        bigint user_id FK,UK
+        varchar account_number UK
+        bigint balance
+        datetime created_at
+    }
+    cards {
+        bigint id PK
+        bigint account_id FK,UK
+        char card_number UK
+        datetime created_at
+    }
+    card_payments {
+        bigint id PK
+        bigint card_id FK
+        bigint merchant_id FK
+        char transaction_id
+        bigint amount
+        datetime created_at
+    }
+    kakao_signups {
+        bigint id PK
+        char token_hash UK
+        varchar kakao_subject
+        varchar name
+        datetime created_at
+        datetime expires_at
+    }
+    ledger_entries {
+        bigint id PK
+        char transaction_id
+        bigint account_id FK
+        varchar entry_type
+        bigint amount
+        bigint balance_after
+        datetime created_at
+    }
+    loan_applications {
+        bigint id PK
+        bigint user_id FK
+        bigint product_id FK
+        varchar product_code
+        bigint principal_amount
+        smallint term_months
+        bigint monthly_installment
+        varchar status
+        bigint reviewed_by FK
+        datetime reviewed_at
+        datetime approved_at
+        datetime created_at
+    }
+    loan_products {
+        bigint id PK
+        varchar code UK
+        varchar name
+        bigint min_amount
+        bigint max_amount
+        bigint amount_step
+        longtext term_options
+    }
+    loan_repayments {
+        bigint id PK
+        bigint loan_application_id FK
+        smallint installment_number
+        date due_date
+        bigint amount
+        varchar status
+        datetime processed_at
+        datetime paid_at
+    }
+    merchants {
+        bigint id PK
+        varchar name
+        varchar category
+        varchar region
+        decimal lat
+        decimal lng
+    }
+    schema_migrations {
+        varchar version PK
+        datetime applied_at
+    }
+    sessions {
+        bigint id PK
+        char token_hash UK
+        bigint user_id FK
+        char device_id
+        varchar client
+        varchar user_agent
+        varchar login_method
+        datetime created_at
+        datetime last_seen_at
+        datetime ended_at
+        varchar end_reason
+    }
+    users {
+        bigint id PK
+        varchar kakao_subject UK
+        varchar phone_number UK
+        varchar password_hash
+        varchar name
+        smallint birth_year
+        varchar gender
+        varchar marital_status
+        tinyint is_employed
+        varchar role
+        smallint failed_login_count
+        datetime locked_until
+        datetime created_at
+    }
+    users ||--o| accounts : "user_id"
+    loan_products ||--o{ loan_applications : "product_id"
+    users |o--o{ loan_applications : "reviewed_by"
+    users ||--o{ loan_applications : "user_id"
+    loan_applications ||--o{ loan_repayments : "loan_application_id"
+    accounts ||--o{ ledger_entries : "account_id"
+    accounts ||--o| cards : "account_id"
+    users ||--o{ sessions : "user_id"
+    cards ||--o{ card_payments : "card_id"
+    merchants ||--o{ card_payments : "merchant_id"
+```
 
-MariaDB(`podobank` 업무 DB)의 업무 테이블 11개와 마이그레이션 이력 테이블 1개(`schema_migrations`)입니다. 위 ERD 그림에는 업무 테이블 11개가 나옵니다. 정의는 `backend/migrations/0001_init.sql`에 있습니다.
+MariaDB(`podobank` 업무 DB)의 업무 테이블 11개와 마이그레이션 이력 테이블 1개(`schema_migrations`)입니다. 위 ERD에 12개가 모두 나옵니다. 정의는 `backend/migrations/0001_init.sql`에 있습니다.
 
 ## 관계
 
