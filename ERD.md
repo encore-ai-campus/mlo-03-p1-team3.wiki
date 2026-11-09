@@ -1,8 +1,8 @@
 # ERD
 
-![ERD](https://github.com/encore-ai-campus/mlo-03-p1-team3/raw/main/docs/images/erd.png)
+![포도뱅크 ERD](https://github.com/encore-ai-campus/mlo-03-p1-team3/raw/main/docs/images/erd.svg)
 
-MariaDB(`podobank` 업무 DB)의 테이블 12개입니다. 정의는 `backend/migrations/0001_init.sql`에 있습니다.
+MariaDB(`podobank` 업무 DB)의 업무 테이블 11개와 마이그레이션 이력 테이블 1개(`schema_migrations`)입니다. 위 ERD 그림에는 업무 테이블 11개가 나옵니다. 정의는 `backend/migrations/0001_init.sql`에 있습니다.
 
 ## 관계
 
